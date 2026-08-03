@@ -1,0 +1,33 @@
+name: Automatismo de Documentacion Apolo
+
+on:
+  push:
+    branches: [ "*" ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Crear archivo
+        run: |
+          dir="doc"
+          if [ ! -d $dir ]; then
+              echo " Hola Mundo "
+              mkdir -p $dir
+              cd $dir
+              echo " Hola Mundo " > README.md
+              cd ..
+          fi
+
+      - name: Guardar cambios y subir a GitHub
+        run: |
+          git config --global user.name "Angelo Rivas"
+          git config --global user.email "tu_correo@estudiantes.edu.ec"
+          git add .
+          git commit -m "docs: agregando un archivo README al directorio doc" || echo "No hay cambios para guardar"
+          git push
